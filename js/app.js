@@ -13,6 +13,22 @@ const el = {
   detalhe: document.getElementById("view-detalhe"),
 };
 
+// Botão "Topo": aparece só na lista de senadores, depois de rolar um pouco.
+const topo = document.createElement("button");
+topo.type = "button";
+topo.className = "topo";
+topo.setAttribute("aria-label", "Voltar ao topo da página");
+topo.innerHTML = '<span aria-hidden="true">↑</span> Topo';
+document.body.appendChild(topo);
+let visaoAtual = "composicao";
+const atualizarTopo = () => topo.classList.toggle("is-visivel", visaoAtual === "senadores" && window.scrollY > 500);
+topo.addEventListener("click", () => {
+  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduzir ? "auto" : "smooth" });
+  document.getElementById("h-senadores")?.focus({ preventScroll: true });
+});
+window.addEventListener("scroll", atualizarTopo, { passive: true });
+
 let dados = [];
 let porSlug = new Map();
 
@@ -38,6 +54,7 @@ function marcarNav(ativo) {
 
 function render() {
   const { caminho, params } = rota();
+  visaoAtual = caminho.startsWith("/senador/") ? "detalhe" : caminho === "/senadores" ? "senadores" : "composicao";
   let focoEm;
 
   if (caminho.startsWith("/senador/")) {
@@ -65,6 +82,7 @@ function render() {
   const y = history.state && typeof history.state.scrollY === "number" ? history.state.scrollY : 0;
   window.scrollTo(0, y);
   if (focoEm) focoEm.focus({ preventScroll: true });
+  atualizarTopo();
 }
 
 // Guarda a posição de rolagem antes de abrir um senador, para o "Voltar" restaurar a lista.
