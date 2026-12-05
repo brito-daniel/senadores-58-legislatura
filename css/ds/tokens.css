@@ -1,0 +1,119 @@
+/* ==========================================================================
+   TOKENS — Design System (políticas públicas, política, análise de dados)
+   Âncora: azul-marinho institucional. Acento único: ocre.
+   ========================================================================== */
+
+:root {
+  /* ---- Cor: marca (navy) ---- */
+  --navy-900: #0a1f3c;
+  --navy-700: #12325d;   /* cor principal */
+  --navy-500: #2f5a8f;
+  --navy-300: #8fa9c7;
+  --navy-100: #d3dbe3;
+  --navy-50:  #eaeff3;
+
+  /* ---- Cor: papel e tinta ---- */
+  --paper:    #fbfaf7;
+  --white:    #ffffff;
+  --ink:      #14202e;
+  --ink-soft: #5b6776;   /* texto secundário (>= 4.5:1 sobre papel) */
+  --rule:     #d9dde2;   /* filetes */
+
+  /* ---- Cor: acento único ---- */
+  --ocre:      #b5832a;  /* decorativo: barras, ícones, dados */
+  --ocre-text: #8a611a;  /* ocre legível como texto */
+  --ocre-50:   #f6efe0;
+
+  /* ---- Cor: dados (categórica, nesta ordem) ---- */
+  --data-1: #12325d;     /* navy */
+  --data-2: #b5832a;     /* ocre */
+  --data-3: #3e9dab;     /* teal */
+  --data-4: #8c2f4b;     /* vinho */
+  --data-5: #8a94a0;     /* cinza (outros / referência) */
+
+  /* ---- Cor: semânticas ---- */
+  --success: #2e7d5b;
+  --warning: #b5832a;
+  --danger:  #b3342e;
+  --info:    #2f5a8f;
+
+  /* ---- Papéis (use estes nos componentes) ---- */
+  --bg:          var(--paper);
+  --surface:     var(--navy-50);
+  --surface-alt: var(--white);
+  --text:        var(--ink);
+  --text-soft:   var(--ink-soft);
+  --heading:     var(--navy-700);
+  --link:        var(--navy-500);
+  --accent:      var(--ocre);
+  --accent-text: var(--ocre-text);
+  --line:        var(--rule);
+  --primary:     var(--navy-700);
+  --primary-ink: var(--white);
+
+  /* ---- Tipografia ---- */
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-sans:  "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* escala modular 1.25 */
+  --fs-xs:   0.8125rem;  /* 13 */
+  --fs-sm:   0.875rem;   /* 14 */
+  --fs-base: 1.0625rem;  /* 17 */
+  --fs-md:   1.25rem;    /* 20 */
+  --fs-lg:   1.5625rem;  /* 25 */
+  --fs-xl:   1.9375rem;  /* 31 */
+  --fs-2xl:  2.4375rem;  /* 39 */
+  --fs-3xl:  3.0625rem;  /* 49 */
+  --fs-4xl:  3.8125rem;  /* 61 */
+
+  --lh-tight: 1.15;
+  --lh-snug:  1.3;
+  --lh-body:  1.6;
+
+  --measure: 68ch;       /* largura máxima de leitura */
+
+  /* ---- Espaço (grade de 8px) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+  --sp-7: 72px;
+  --sp-8: 96px;
+
+  /* ---- Forma ---- */
+  --radius:    4px;
+  --radius-lg: 8px;
+  --hairline:  1px solid var(--line);
+  --shadow-1:  0 1px 2px rgba(10, 31, 60, 0.06);
+  --shadow-2:  0 6px 24px rgba(10, 31, 60, 0.08);
+
+  /* ---- Layout ---- */
+  --page-w:  1120px;
+  --text-w:  720px;
+}
+
+/* Tema escuro (aulas em sala, apresentações): aplicar em <body class="theme-dark"> */
+.theme-dark {
+  --bg:          var(--navy-900);
+  --surface:     #112a4d;
+  --surface-alt: #0d2444;
+  --text:        #e9eef4;
+  --text-soft:   #a9b8cb;
+  --heading:     #ffffff;
+  --link:        #b9cde6;
+  --accent:      #d4a24a;
+  --accent-text: #d4a24a;
+  --line:        #27456f;
+  --primary:     #ffffff;
+  --primary-ink: var(--navy-900);
+
+  /* dados no escuro: versões mais claras, mesma ordem */
+  --data-1: #8fb0dc;
+  --data-2: #d4a24a;
+  --data-3: #5cc0cf;
+  --data-4: #d6728f;
+  --data-5: #9aa6b4;
+}
