@@ -159,7 +159,7 @@ export function renderComposicao(raiz, dados) {
         </div>
         <div class="stat">
           <div class="stat__value">${nMulheres}<span class="stat__of"> de ${total}</span></div>
-          <p class="stat__label">senadores serão mulheres (${fmtPct(nMulheres, total)} da bancada)</p>
+          <p class="stat__label">Bancada Feminina terá ${nMulheres} senadoras (${fmtPct(nMulheres, total)} da Casa)</p>
         </div>
       </div>
     </div>
