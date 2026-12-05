@@ -135,7 +135,6 @@ export function renderComposicao(raiz, dados) {
   const maior = grupos[0];
   const top3 = grupos.slice(0, 3);
   const somaTop3 = top3.reduce((s, g) => s + g.qtd, 0);
-  const pequenos = grupos.filter((g) => g.qtd <= 2).length;
   const gruposFem = grupos.filter((g) => g.mulheres > 0).sort((a, b) => b.mulheres - a.mulheres || b.qtd - a.qtd);
   const maisFem = gruposFem[0];
 
@@ -167,20 +166,20 @@ export function renderComposicao(raiz, dados) {
 
     <div class="container composicao__graficos">
       <div class="chart" id="grafico-plenario">
-        <h3 class="chart__title">${esc(maior.sigla)} terá a maior bancada, com ${maior.qtd} das ${total} cadeiras</h3>
+        <h3 class="chart__title">Bancadas no Senado</h3>
         <p class="chart__sub">Os três maiores partidos (${lista(top3.map((g) => g.sigla))}) somam ${somaTop3} cadeiras, ${fmtPct(somaTop3, total)} do Senado. Passe o mouse ou foque um partido para destacar as cadeiras.</p>
         <div class="hemiciclo">${hemiciclo(grupos, total)}</div>
       </div>
 
       <div class="grid grid--2 composicao__barras">
         <div class="chart">
-          <h3 class="chart__title">${grupos.length} partidos terão assento; ${pequenos} deles com uma ou duas cadeiras</h3>
-          <p class="chart__sub">Cadeiras por partido, de ${maior.qtd} a ${grupos[grupos.length - 1].qtd}.</p>
+          <h3 class="chart__title">Bancadas no Senado</h3>
+          <p class="chart__sub">${grupos.length} partidos com representação na Casa.</p>
           ${barras(grupos.map((g) => ({ sigla: g.sigla, valor: g.qtd })), maior.qtd, { total, mostrarPct: true })}
         </div>
         <div class="chart">
-          <h3 class="chart__title">As mulheres serão ${nMulheres} dos ${total} senadores (${fmtPct(nMulheres, total)})</h3>
-          <p class="chart__sub">${esc(maisFem.sigla)} terá a maior bancada feminina, com ${maisFem.mulheres}. Senadoras por partido.</p>
+          <h3 class="chart__title">Bancada Feminina</h3>
+          <p class="chart__sub">As mulheres serão ${nMulheres} dos ${total} senadores (${fmtPct(nMulheres, total)})</p>
           ${barras(gruposFem.map((g) => ({ sigla: g.sigla, valor: g.mulheres })), maisFem.mulheres, { total: nMulheres, mostrarPct: false })}
         </div>
       </div>
