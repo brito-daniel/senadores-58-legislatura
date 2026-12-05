@@ -174,7 +174,7 @@ export function renderComposicao(raiz, dados) {
       <div class="grid grid--2 composicao__barras">
         <div class="chart">
           <h3 class="chart__title">Bancadas no Senado</h3>
-          <p class="chart__sub">${grupos.length} partidos com representação na Casa.</p>
+          <p class="chart__sub">${grupos.filter((g) => g.sigla !== "SEM PARTIDO").length} partidos com representação na Casa.</p>
           ${barras(grupos.map((g) => ({ sigla: g.sigla, valor: g.qtd })), maior.qtd, { total, mostrarPct: true })}
         </div>
         <div class="chart">
